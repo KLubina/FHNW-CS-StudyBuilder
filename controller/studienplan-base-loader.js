@@ -1,7 +1,7 @@
 const modelPath = "model";
 const viewPath = "view/scripts";
 const controllerPath = "controller";
-const assetVersion = "20261109-1718";
+const assetVersion = "20261215-2316";
 
 // Small helper to load a single script and return a promise
 async function loadScript(src) {
@@ -28,6 +28,8 @@ window.baseModulesReady = (async () => {
     `${viewPath}/module.js`,
     `${viewPath}/legend.js`,
     `${viewPath}/layout.js`,
+    `${controllerPath}/config/category-mapper.js`,
+    `${controllerPath}/config/study-plan-renderer.js`,
     `${controllerPath}/configLoader.js`,
   ];
   for (const moduleName of coreModules) {
@@ -37,8 +39,6 @@ window.baseModulesReady = (async () => {
   // 2) NOW load optional modules (after core is complete)
   const optionalModules = [
     `${viewPath}/tooltip.js`,
-    `${controllerPath}/kp-counter.js`,
-    `${controllerPath}/color-manager.js`,
   ];
 
   const settled = await Promise.allSettled(
@@ -51,12 +51,40 @@ window.baseModulesReady = (async () => {
     );
   }
 
+  const kpCounterModules = [
+    `${controllerPath}/kp-counter.js`,
+    `${controllerPath}/kp-counter/status.js`,
+  ];
+  try {
+    for (const modulePath of kpCounterModules) {
+      await loadScript(modulePath);
+    }
+  } catch (error) {
+    console.warn(`KP counter failed to load: ${error.message}`);
+  }
+
+  const colorManagerModules = [
+    `${controllerPath}/color-manager.js`,
+    `${controllerPath}/color/color-manager-view.js`,
+    `${controllerPath}/color/color-manager-legend.js`,
+  ];
+  try {
+    for (const modulePath of colorManagerModules) {
+      await loadScript(modulePath);
+    }
+  } catch (error) {
+    console.warn(`Color manager failed to load: ${error.message}`);
+  }
+
   const wahlmoduleModules = [
-    `${controllerPath}/wahlmodule-storage.js`,
+    `${controllerPath}/wahlmodule/wahlmodule-storage.js`,
+    `${controllerPath}/wahlmodule/assignment-model.js`,
     `${viewPath}/wahlmodule-assignment-view.js`,
     `${viewPath}/wahlmodule-dialog-view.js`,
-    `${controllerPath}/wahlmodule-dialog.js`,
+    `${controllerPath}/wahlmodule/wahlmodule-dialog.js`,
+    `${controllerPath}/wahlmodule/wahlmodule-dialog-events.js`,
     `${controllerPath}/wahlmodule.js`,
+    `${controllerPath}/wahlmodule/wahlmodule-events.js`,
   ];
 
   try {
@@ -68,10 +96,12 @@ window.baseModulesReady = (async () => {
   }
 
   const templateManagerModules = [
-    `${controllerPath}/template-storage.js`,
-    `${controllerPath}/template-import-export.js`,
+    `${controllerPath}/template/template-storage.js`,
+    `${controllerPath}/template/template-import-export.js`,
     `${viewPath}/template-manager-view.js`,
-    `${controllerPath}/template-manager.js`,
+    `${controllerPath}/template/template-manager.js`,
+    `${controllerPath}/template/template-manager-actions.js`,
+    `${controllerPath}/template/template-manager-events.js`,
   ];
 
   try {

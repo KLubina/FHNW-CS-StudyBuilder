@@ -1,7 +1,6 @@
 Object.assign(window.StudienplanWahlmodule, {
   async openWahlmodulDialog(source, modulElement, categoryFilter = null) {
     try {
-      // Lade Modul-Daten
       const modules = await this.loadWahlmodulData(source);
       const currentAssignments = this.getPersistedAssignments(
         source,
@@ -23,7 +22,6 @@ Object.assign(window.StudienplanWahlmodule, {
         return;
       }
 
-      // Zeige Dialog
       this.showModulSelectionDialog(
         filteredModules,
         modulElement,
@@ -37,21 +35,15 @@ Object.assign(window.StudienplanWahlmodule, {
   },
 
   async loadWahlmodulData(source) {
-    // Prüfe Cache
     if (this.loadedSources[source]) {
       return this.loadedSources[source];
     }
 
-    // Konstruiere vollständigen Pfad
-    const basePath = `model/data/`;
-    const fullPath = basePath + source.replace("./", "");
-
-    // Lade Datei dynamisch
+    const fullPath = `model/data/${source.replace("./", "")}`;
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = fullPath;
       script.onload = () => {
-        // Mappe Dateinamen zu erwarteten Variablennamen
         const sourceToVarMap = {
           "wahlmodule-data.js": "FHNWCSAssessmentWahlmoduleData",
           "vertiefungen-data.js": "FHNWCSAssessmentVertiefungenData",
@@ -64,29 +56,25 @@ Object.assign(window.StudienplanWahlmodule, {
           "wahlmodules.js": "StudiengangWahlmoduleData",
           "vertiefungsmodule.js": "StudiengangVertiefungsmoduleData",
         };
-
-        // Versuche zuerst die spezifische Variable basierend auf dem Dateinamen
         let modules = null;
         const fileName = source.split("/").pop();
-        const expectedVar = sourceToVarMap[fileName];
+        const expectedVariable = sourceToVarMap[fileName];
 
-        if (expectedVar && window[expectedVar]) {
-          modules = window[expectedVar];
+        if (expectedVariable && window[expectedVariable]) {
+          modules = window[expectedVariable];
         }
 
-        // Fallback: Versuche verschiedene globale Variablen zu finden
         if (!modules) {
-          const possibleVars = [
+          const possibleVariables = [
             "ITETWahlfaecherData",
-            "ITETModuleData", // Kernfächer
+            "ITETModuleData",
             "ITETWeitereWahlGrundlagenData",
             "ITETPraktikaSeminarProjektData",
             "WahlmoduleData",
           ];
-
-          for (const varName of possibleVars) {
-            if (window[varName]) {
-              modules = window[varName];
+          for (const variableName of possibleVariables) {
+            if (window[variableName]) {
+              modules = window[variableName];
               break;
             }
           }
@@ -105,82 +93,7 @@ Object.assign(window.StudienplanWahlmodule, {
     });
   },
 
-  attachDialogListeners(overlay, modules, placeholderElement) {
-    const closeBtn = overlay.querySelector(".wahlmodul-close");
-    const cancelBtn = overlay.querySelector(".wahlmodul-cancel");
-    const confirmBtn = overlay.querySelector(".wahlmodul-confirm");
-    const searchInput = overlay.querySelector("#wahlmodul-search");
-    const checkboxes = overlay.querySelectorAll(".wahlmodul-checkbox");
-    const selectedCount = overlay.querySelector("#selected-count");
-    const selectedEcts = overlay.querySelector("#selected-ects");
-
-    // Schließen-Handler
-    const closeDialog = () => overlay.remove();
-    closeBtn.addEventListener("click", closeDialog);
-    cancelBtn.addEventListener("click", closeDialog);
-    overlay.addEventListener("click", (e) => {
-      if (e.target === overlay) closeDialog();
-    });
-
-    // Auswahl-Tracking
-    const updateSelection = () => {
-      const selected = Array.from(checkboxes).filter((cb) => cb.checked);
-      const totalEcts = selected.reduce((sum, cb) => {
-        const index = parseInt(cb.id.split("-")[1]);
-        return sum + (modules[index].ects || 0);
-      }, 0);
-      selectedCount.textContent = selected.length;
-      selectedEcts.textContent = totalEcts;
-    };
-
-    checkboxes.forEach((cb) => cb.addEventListener("change", updateSelection));
-
-    // Initiale Auswahl anzeigen
-    updateSelection();
-
-    // Such-Funktion
-    searchInput.addEventListener("input", (e) => {
-      const searchTerm = e.target.value.toLowerCase();
-      const sections = overlay.querySelectorAll(".wahlmodul-category-section");
-      const items = overlay.querySelectorAll(".wahlmodul-item");
-      items.forEach((item) => {
-        const name = item
-          .querySelector(".wahlmodul-name")
-          .textContent.toLowerCase();
-        const category = (item.dataset.category || "").toLowerCase();
-        item.style.display =
-          name.includes(searchTerm) || category.includes(searchTerm)
-            ? "flex"
-            : "none";
-      });
-
-      sections.forEach((section) => {
-        const visibleItems = section.querySelectorAll(
-          ".wahlmodul-item[style*='flex']",
-        );
-        section.style.display = visibleItems.length > 0 ? "block" : "none";
-      });
-    });
-
-    // Bestätigen-Handler
-    confirmBtn.addEventListener("click", () => {
-      const selected = Array.from(checkboxes)
-        .filter((cb) => cb.checked)
-        .map((cb) => {
-          const index = parseInt(cb.id.split("-")[1]);
-          return modules[index];
-        });
-
-      this.addSelectedModules(selected, placeholderElement);
-      closeDialog();
-    });
-  },
-
-  addSelectedModules(
-    selectedModules,
-    placeholderElement,
-    shouldPersist = true,
-  ) {
+  addSelectedModules(selectedModules, placeholderElement, shouldPersist = true) {
     const source = placeholderElement.getAttribute("data-wahlmodul-source");
     const category =
       placeholderElement.getAttribute("data-wahlmodul-category") || "";
@@ -194,14 +107,11 @@ Object.assign(window.StudienplanWahlmodule, {
       this.savePersistedSelection(source, category, normalizedAssignments);
     }
 
-    placeholderElement.dataset.selectedModules = JSON.stringify(
-      normalizedAssignments,
-    );
-
+    placeholderElement.dataset.selectedModules =
+      JSON.stringify(normalizedAssignments);
     this.renderSelectedModulesPanel(placeholderElement, normalizedAssignments);
     this.renderStudyPlanAssignments();
 
-    // Aktualisiere KP-Counter falls vorhanden
     if (window.StudienplanKPCounter) {
       window.StudienplanKPCounter.updateCounter();
     }
@@ -214,6 +124,5 @@ Object.assign(window.StudienplanWahlmodule, {
         window.StudienplanColorManager.currentMode || "standard",
       );
     }
-
   },
 });
