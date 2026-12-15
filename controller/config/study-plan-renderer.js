@@ -93,10 +93,6 @@ window.StudienplanStudyPlanRenderer = {
   },
 
   getStudiengangName(studiengang) {
-    const names = {
-      "eth-cs": "Informatik",
-      "eth-cse": "Computer Science and Engineering",
-    };
-    return names[studiengang] || studiengang.toUpperCase();
+    return studiengang.toUpperCase();
   },
 };

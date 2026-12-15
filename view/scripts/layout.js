@@ -26,10 +26,7 @@ window.StudienplanLayout = {
 
   // Rendere Wahlmodul-Kategorien unter dem regulären zweiten Semester
   renderWahlmoduleSections() {
-    const sections =
-      window.FHNWCSAssessmentWahlmoduleSections ||
-      window.StudiengangWahlmoduleSections ||
-      [];
+    const sections = window.FHNWCSAssessmentWahlmoduleSections || [];
     if (!Array.isArray(sections) || sections.length === 0) return "";
 
     const blocks = sections
@@ -47,10 +44,7 @@ window.StudienplanLayout = {
   },
 
   renderProjectSection() {
-    const modules =
-      window.FHNWCSAssessmentProjectModules ||
-      window.StudiengangProjectModules ||
-      [];
+    const modules = window.FHNWCSAssessmentProjectModules || [];
     if (!Array.isArray(modules) || modules.length === 0) return "";
 
     const moduleRow = window.StudienplanModule.renderSemesterModules(modules);
@@ -66,12 +60,9 @@ window.StudienplanLayout = {
   },
 
   renderAssessmentSection() {
-    const modules =
-      window.FHNWCSAssessmentAssessmentModules ||
-      window.StudiengangAssessmentModules ||
-      (Array.isArray(window.StudiengangModules)
-        ? window.StudiengangModules.filter((m) => m && m.isAssessment)
-        : []);
+    const modules = (window.StudiengangModules || []).filter(
+      (module) => module && module.isAssessment,
+    );
 
     if (!Array.isArray(modules) || modules.length === 0) return "";
 
@@ -88,10 +79,7 @@ window.StudienplanLayout = {
   },
 
   renderVertiefungenSections() {
-    const sections =
-      window.FHNWCSAssessmentVertiefungenSections ||
-      window.StudiengangVertiefungenSections ||
-      [];
+    const sections = window.FHNWCSAssessmentVertiefungenSections || [];
     if (!Array.isArray(sections) || sections.length === 0) return "";
 
     const blocks = sections
@@ -109,10 +97,7 @@ window.StudienplanLayout = {
   },
 
   renderContextSections() {
-    const sections =
-      window.FHNWCSAssessmentContextSections ||
-      window.StudiengangContextSections ||
-      [];
+    const sections = window.FHNWCSAssessmentContextSections || [];
     if (!Array.isArray(sections) || sections.length === 0) return "";
 
     const blocks = sections
@@ -240,28 +225,19 @@ window.StudienplanLayout = {
       .trim()
       .toLowerCase();
 
-    const categoryAliases = {
-      vertiefungen: "vertiefungen",
-      fachergänzungen: "fachergaenzungen",
-      fachergaenzungen: "fachergaenzungen",
-      "software engineering": "software-engineering",
-      programmierung: "programmierung",
-      systeme: "projekt",
-      ergänzungen: "kontext",
-      ergaenzungen: "kontext",
-      theoretische: "fachgrundlagen",
-    };
-
-    if (categoryAliases[normalizedName]) {
-      return categoryAliases[normalizedName];
-    }
-
     const categoryConfig = window.StudiengangCategoriesConfig?.kategorien || [];
     const matchedCategory = categoryConfig.find(
-      (category) =>
-        String(category.name || "")
+      (category) => {
+        const categoryName = String(category.name || "")
           .trim()
-          .toLowerCase() === normalizedName,
+          .toLowerCase();
+        const categoryClass = String(category.klasse || "")
+          .trim()
+          .toLowerCase();
+        return (
+          categoryName === normalizedName || categoryClass === normalizedName
+        );
+      },
     );
 
     if (matchedCategory?.klasse) {

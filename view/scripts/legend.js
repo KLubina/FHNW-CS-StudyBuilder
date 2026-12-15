@@ -62,15 +62,6 @@ window.StudienplanLegend = {
       if (cat) return cat.name;
     }
 
-    // Fallback für CSE themenbereiche
-    if (
-      window.CSEColorConfig &&
-      window.CSEColorConfig.colors &&
-      window.CSEColorConfig.colors.themenbereiche[category]
-    ) {
-      return window.CSEColorConfig.colors.themenbereiche[category].label;
-    }
-
     return category;
   },
 };

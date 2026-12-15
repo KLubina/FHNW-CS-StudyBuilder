@@ -111,33 +111,24 @@ Object.assign(window.StudienplanWahlmodule, {
     const normalizedName = String(categoryName || "")
       .trim()
       .toLowerCase();
+    const categories = window.StudiengangCategoriesConfig?.kategorien || [];
+    const match = categories.find((category) => {
+      const name = String(category.name || "")
+        .trim()
+        .toLowerCase();
+      const className = String(category.klasse || "")
+        .trim()
+        .toLowerCase();
+      return name === normalizedName || className === normalizedName;
+    });
 
-    const categoryAliases = {
-      vertiefungen: "vertiefungen",
-      fachergänzungen: "fachergaenzungen",
-      fachergaenzungen: "fachergaenzungen",
-    };
-
-    if (categoryAliases[normalizedName]) {
-      return categoryAliases[normalizedName];
-    }
-
-    const categoryConfig = window.StudiengangCategoriesConfig?.kategorien || [];
-    const matchedCategory = categoryConfig.find(
-      (category) =>
-        String(category.name || "")
-          .trim()
-          .toLowerCase() === normalizedName,
+    return (
+      match?.klasse ||
+      normalizedName
+        .replace(/\s+/g, "-")
+        .replace(/-+/g, "-")
+        .replace(/^-|-$/g, "")
     );
-
-    if (matchedCategory?.klasse) {
-      return matchedCategory.klasse;
-    }
-
-    return normalizedName
-      .replace(/\s+/g, "-")
-      .replace(/-+/g, "-")
-      .replace(/^-|-$/g, "");
   },
 
 });

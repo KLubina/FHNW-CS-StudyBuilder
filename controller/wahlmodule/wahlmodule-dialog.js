@@ -48,37 +48,10 @@ Object.assign(window.StudienplanWahlmodule, {
           "wahlmodule-data.js": "FHNWCSAssessmentWahlmoduleData",
           "vertiefungen-data.js": "FHNWCSAssessmentVertiefungenData",
           "context-modules-data.js": "FHNWCSAssessmentContextModulesData",
-          "seminar-data.js": "PolisciSeminarData",
-          "vertiefungsmodule-data.js": "PolisciVertiefungsmoduleData",
-          "specialisationmodule-data.js": "SpecialisationModuleData",
-          "major-modules-data.js": "StudiengangWahlmoduleData",
-          "erweiterung-modules-data.js": "StudiengangErweiterungWahlmoduleData",
-          "wahlmodules.js": "StudiengangWahlmoduleData",
-          "vertiefungsmodule.js": "StudiengangVertiefungsmoduleData",
         };
-        let modules = null;
         const fileName = source.split("/").pop();
         const expectedVariable = sourceToVarMap[fileName];
-
-        if (expectedVariable && window[expectedVariable]) {
-          modules = window[expectedVariable];
-        }
-
-        if (!modules) {
-          const possibleVariables = [
-            "ITETWahlfaecherData",
-            "ITETModuleData",
-            "ITETWeitereWahlGrundlagenData",
-            "ITETPraktikaSeminarProjektData",
-            "WahlmoduleData",
-          ];
-          for (const variableName of possibleVariables) {
-            if (window[variableName]) {
-              modules = window[variableName];
-              break;
-            }
-          }
-        }
+        const modules = expectedVariable && window[expectedVariable];
 
         if (modules) {
           this.loadedSources[source] = modules;

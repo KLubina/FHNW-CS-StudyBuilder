@@ -1,10 +1,6 @@
 Object.assign(window.StudienplanWahlmodule, {
   getProjectModules() {
-    return (
-      window.FHNWCSAssessmentProjectModules ||
-      window.StudiengangProjectModules ||
-      []
-    );
+    return window.FHNWCSAssessmentProjectModules || [];
   },
 
   updateProjectAssignment(projectName, semester, slot = "first") {
@@ -17,12 +13,8 @@ Object.assign(window.StudienplanWahlmodule, {
   },
 
   getAssessmentModules() {
-    return (
-      window.FHNWCSAssessmentAssessmentModules ||
-      window.StudiengangAssessmentModules ||
-      (Array.isArray(window.StudiengangModules)
-        ? window.StudiengangModules.filter((m) => m && m.isAssessment)
-        : [])
+    return (window.StudiengangModules || []).filter(
+      (module) => module && module.isAssessment,
     );
   },
 

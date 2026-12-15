@@ -22,13 +22,6 @@ window.StudienplanConfigLoader = {
         }
       }
 
-      if (!window.StudiengangModules) {
-        const key = Object.keys(window).find((name) =>
-          /PflichtmoduleData$/.test(name),
-        );
-        if (key) window.StudiengangModules = window[key];
-      }
-
       try {
         await this.loadScript(`${modelPath}/data/basic-modules-details.js`);
       } catch (error) {
