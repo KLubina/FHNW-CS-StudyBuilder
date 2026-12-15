@@ -29,10 +29,17 @@ window.StudienplanKPCounter = {
     let total = 0;
     let passed = 0;
     let failed = 0;
+    const countedModules = new Set();
 
     modules.forEach((module) => {
       const ects = parseInt(module.dataset.ects, 10) || 0;
       total += ects;
+      const moduleName = module
+        .querySelector(".modul-titel")
+        ?.textContent.trim();
+      if (!moduleName || countedModules.has(moduleName)) return;
+      countedModules.add(moduleName);
+
       const statuses = this.getEffectiveModuleStatuses(module);
       if (statuses.attempt1 === "passed" || statuses.attempt2 === "passed") {
         passed += ects;

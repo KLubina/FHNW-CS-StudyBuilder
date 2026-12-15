@@ -18,14 +18,7 @@ Object.assign(window.StudienplanKPCounter, {
 
   getEffectiveModuleStatuses(module) {
     const moduleName = module.querySelector(".modul-titel")?.textContent;
-    const statuses = this.getModuleStatuses(moduleName);
-    const secondAttemptAvailable = !!module.querySelector(
-      '[data-attempt="2"]:not(:disabled)',
-    );
-
-    return secondAttemptAvailable
-      ? statuses
-      : { ...statuses, attempt2: null };
+    return this.getModuleStatuses(moduleName);
   },
 
   setModuleStatus(moduleName, attempt, status) {
@@ -34,7 +27,11 @@ Object.assign(window.StudienplanKPCounter, {
     const attemptKey = `attempt${attempt}`;
     moduleStatuses[attemptKey] =
       status === "passed" || status === "failed" ? status : null;
-    statuses[moduleName] = moduleStatuses;
+    if (moduleStatuses.attempt1 === null && moduleStatuses.attempt2 === null) {
+      delete statuses[moduleName];
+    } else {
+      statuses[moduleName] = moduleStatuses;
+    }
 
     try {
       localStorage.setItem(this.storageKey, JSON.stringify(statuses));

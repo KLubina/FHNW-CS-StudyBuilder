@@ -41,7 +41,9 @@ window.StudienplanTooltip = {
       e.stopPropagation();
       const moduleName = statusButton.dataset.moduleName;
       const attempt = statusButton.dataset.attempt;
-      const status = statusButton.dataset.moduleStatus || null;
+      const status = statusButton.classList.contains("active")
+        ? null
+        : statusButton.dataset.moduleStatus || null;
       window.StudienplanKPCounter?.setModuleStatus(moduleName, attempt, status);
     });
 
