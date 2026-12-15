@@ -30,7 +30,7 @@ window.baseModulesReady = (async () => {
     `${viewPath}/layout.js`,
     `${controllerPath}/config/category-mapper.js`,
     `${controllerPath}/config/study-plan-renderer.js`,
-    `${controllerPath}/configLoader.js`,
+    `${controllerPath}/config-loader.js`,
   ];
   for (const moduleName of coreModules) {
     await loadScript(moduleName);
