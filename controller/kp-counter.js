@@ -36,12 +36,11 @@ window.StudienplanKPCounter = {
       const statuses = this.getEffectiveModuleStatuses(module);
       if (statuses.attempt1 === "passed" || statuses.attempt2 === "passed") {
         passed += ects;
-      } else if (
-        statuses.attempt1 === "failed" ||
-        statuses.attempt2 === "failed"
-      ) {
-        failed += ects;
       }
+      failed +=
+        [statuses.attempt1, statuses.attempt2].filter(
+          (status) => status === "failed",
+        ).length * ects;
     });
 
     const counterBox = document.getElementById("kp-counter");

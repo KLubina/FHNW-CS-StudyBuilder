@@ -12,6 +12,11 @@ window.StudienplanTemplateFormat = {
     const projectKey = `${prefix}projects:assignments`;
     const assessmentKey = `${prefix}assessments:assignments`;
     const wahlmodulePrefix = `${prefix}wahlmodule:`;
+    const moduleStatusKey = storage.getModuleStatusStorageKey();
+    const moduleStatuses = this.asObject(
+      this.parseSnapshotValue(snapshot, moduleStatusKey, {}),
+      "module status",
+    );
     const semesters = new Map();
     const getSemester = (number) => {
       if (!semesters.has(number)) semesters.set(number, { semester: number });
@@ -24,6 +29,10 @@ window.StudienplanTemplateFormat = {
         if (assignment.semester2 !== undefined) {
           portable.semester2 = assignment.semester2;
         }
+        Object.assign(
+          portable,
+          this.toPortableAttemptStatuses(assignment.name, moduleStatuses),
+        );
 
         const group = getSemester(semester);
         group[field] ||= [];
@@ -42,7 +51,7 @@ window.StudienplanTemplateFormat = {
 
     const ignoredKeys = new Set([
       `${prefix}color-mode`,
-      storage.getModuleStatusStorageKey(),
+      moduleStatusKey,
       projectKey,
       assessmentKey,
     ]);
@@ -90,6 +99,10 @@ window.StudienplanTemplateFormat = {
         delete module.semester2;
         delete module.second;
         if (semester2 !== null) module.semester2 = semester2;
+        Object.assign(
+          module,
+          this.toPortableAttemptStatuses(module.name, moduleStatuses),
+        );
         portableGroup.modules.push(module);
       });
       ignoredKeys.add(key);
@@ -124,6 +137,7 @@ window.StudienplanTemplateFormat = {
     const projectAssignments = {};
     const assessmentAssignments = {};
     const wahlmoduleAssignments = new Map();
+    const moduleStatuses = {};
     const seenSemesters = new Set();
 
     semesters.forEach((group) => {
@@ -141,12 +155,14 @@ window.StudienplanTemplateFormat = {
         group.projects,
         "projects",
         semester,
+        moduleStatuses,
       );
       this.addImportedAssignments(
         assessmentAssignments,
         group.assessments,
         "assessments",
         semester,
+        moduleStatuses,
       );
 
       if (group.wahlmodule === undefined) return;
@@ -171,9 +187,17 @@ window.StudienplanTemplateFormat = {
 
           const module = { ...entry };
           const semester2 = this.normalizeSemester(module.semester2);
+          const moduleName = String(module.name || "").trim();
+          this.addImportedAttemptStatuses(
+            moduleStatuses,
+            entry,
+            moduleName,
+          );
           delete module.semester;
           delete module.semester2;
           delete module.second;
+          delete module.attempt1;
+          delete module.attempt2;
           if (!module.name) {
             throw new Error(`Ein Modul in ${source} / ${category} hat keinen Namen.`);
           }
@@ -195,10 +219,14 @@ window.StudienplanTemplateFormat = {
     wahlmoduleAssignments.forEach((assignments, key) => {
       snapshot[key] = JSON.stringify(assignments);
     });
+    if (Object.keys(moduleStatuses).length > 0) {
+      snapshot[storage.getModuleStatusStorageKey()] =
+        JSON.stringify(moduleStatuses);
+    }
     return snapshot;
   },
 
-  addImportedAssignments(target, assignments, fieldName, semester) {
+  addImportedAssignments(target, assignments, fieldName, semester, moduleStatuses) {
     if (assignments === undefined) return;
     if (!Array.isArray(assignments)) {
       throw new Error(`Das Feld '${fieldName}' in Semester ${semester} muss eine Liste sein.`);
@@ -218,7 +246,48 @@ window.StudienplanTemplateFormat = {
         first: semester2 === semester ? null : semester,
         second: semester2,
       };
+      this.addImportedAttemptStatuses(moduleStatuses, assignment, name);
     });
+  },
+
+  toPortableAttemptStatuses(moduleName, moduleStatuses) {
+    let statuses = moduleStatuses[moduleName];
+    if (statuses === undefined || statuses === null) return {};
+    if (typeof statuses === "string") statuses = { attempt1: statuses };
+    if (typeof statuses !== "object" || Array.isArray(statuses)) {
+      throw new Error(`Ungültiger Prüfungsstatus für '${moduleName}'.`);
+    }
+
+    const portable = {};
+    ["attempt1", "attempt2"].forEach((attempt) => {
+      const status = this.normalizeAttemptStatus(statuses[attempt]);
+      if (status !== null) portable[attempt] = status;
+    });
+    return portable;
+  },
+
+  addImportedAttemptStatuses(target, entry, moduleName) {
+    const statuses = {};
+    ["attempt1", "attempt2"].forEach((attempt) => {
+      const status = this.normalizeAttemptStatus(entry[attempt]);
+      if (status !== null) statuses[attempt] = status;
+    });
+    if (Object.keys(statuses).length === 0) return;
+
+    const existing = target[moduleName] || {};
+    Object.entries(statuses).forEach(([attempt, status]) => {
+      if (existing[attempt] && existing[attempt] !== status) {
+        throw new Error(`Widersprüchlicher ${attempt}-Status für '${moduleName}'.`);
+      }
+      existing[attempt] = status;
+    });
+    target[moduleName] = existing;
+  },
+
+  normalizeAttemptStatus(status) {
+    if (status === undefined || status === null || status === "") return null;
+    if (status === "passed" || status === "failed") return status;
+    throw new Error(`Ungültiger Prüfungsstatus: ${status}`);
   },
 
   parseSnapshotValue(snapshot, key, fallback) {

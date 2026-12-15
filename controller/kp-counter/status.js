@@ -61,8 +61,7 @@ Object.assign(window.StudienplanKPCounter, {
     );
     module.classList.toggle(
       "module-failed",
-      !module.classList.contains("module-passed") &&
-        (normalized.attempt1 === "failed" || normalized.attempt2 === "failed"),
+      normalized.attempt1 === "failed" || normalized.attempt2 === "failed",
     );
     module.querySelectorAll(".module-status-button").forEach((button) => {
       const selected =

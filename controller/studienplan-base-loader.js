@@ -1,7 +1,7 @@
 const modelPath = "model";
 const viewPath = "view/scripts";
 const controllerPath = "controller";
-const assetVersion = "20261215-2346";
+const assetVersion = "20261215-2354";
 
 // Small helper to load a single script and return a promise
 async function loadScript(src) {
