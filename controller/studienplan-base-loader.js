@@ -39,8 +39,6 @@ window.baseModulesReady = (async () => {
     `${viewPath}/tooltip.js`,
     `${controllerPath}/kp-counter.js`,
     `${controllerPath}/color-manager.js`,
-    `${controllerPath}/template-manager.js`,
-    `${controllerPath}/wahlmodule.js`,
   ];
 
   const settled = await Promise.allSettled(
@@ -51,5 +49,36 @@ window.baseModulesReady = (async () => {
     console.warn(
       `Optional modules failed to load: ${failed}. Core continues.`,
     );
+  }
+
+  const wahlmoduleModules = [
+    `${controllerPath}/wahlmodule-storage.js`,
+    `${viewPath}/wahlmodule-assignment-view.js`,
+    `${viewPath}/wahlmodule-dialog-view.js`,
+    `${controllerPath}/wahlmodule-dialog.js`,
+    `${controllerPath}/wahlmodule.js`,
+  ];
+
+  try {
+    for (const modulePath of wahlmoduleModules) {
+      await loadScript(modulePath);
+    }
+  } catch (error) {
+    console.warn(`Wahlmodule failed to load: ${error.message}`);
+  }
+
+  const templateManagerModules = [
+    `${controllerPath}/template-storage.js`,
+    `${controllerPath}/template-import-export.js`,
+    `${viewPath}/template-manager-view.js`,
+    `${controllerPath}/template-manager.js`,
+  ];
+
+  try {
+    for (const modulePath of templateManagerModules) {
+      await loadScript(modulePath);
+    }
+  } catch (error) {
+    console.warn(`Template manager failed to load: ${error.message}`);
   }
 })();
