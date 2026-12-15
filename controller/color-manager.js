@@ -206,10 +206,16 @@ window.StudienplanColorManager = {
 
     // Lade neue CSS
     if (mode.css.classes) {
-      this.loadCSS(`../program-specific/${mode.css.classes}`, "color-mode");
+      this.loadCSS(
+        `view/css/themes/fhnw-cs-assessment/${mode.css.classes.split("/").pop()}`,
+        "color-mode",
+      );
     }
     if (mode.css.colors) {
-      this.loadCSS(`../program-specific/${mode.css.colors}`, "color-mode");
+      this.loadCSS(
+        `view/css/themes/fhnw-cs-assessment/${mode.css.colors.split("/").pop()}`,
+        "color-mode",
+      );
     }
   },
 

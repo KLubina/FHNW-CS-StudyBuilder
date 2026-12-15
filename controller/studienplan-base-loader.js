@@ -1,18 +1,19 @@
 /**
  * STUDIENPLAN BASE LOADER - MODULARIZED VERSION
  *
- * New structure (functionality/...):
- * - core/      → unverzichtbare Basismodule (Rendering, Layout, Legend, Config, Utils, etc.)
- * - optional/  → optionale Erweiterungen (Tooltip, KP-Counter, Color-Mode, Major/Minor, Wahlmodule)
+ * MVC structure:
+ * - model/      → Daten und Hilfsfunktionen
+ * - view/       → Darstellung und Rendering
+ * - controller/ → Initialisierung und Interaktionen
  *
  * Lade-Reihenfolge:
  * 1) Zuerst Core-Module in fester Reihenfolge laden
  * 2) Danach optionale Module (fehlende optionale Module dürfen das Laden NICHT abbrechen)
  */
 
-// New base paths reflecting the moved modules into core/ and optional/
-const corePath = "js/core";
-const optionalPath = "js/optional";
+const modelPath = "model";
+const viewPath = "view/scripts";
+const controllerPath = "controller";
 const assetVersion = "20261109-1718";
 
 console.log("📦 Loading Studienplan components (core first, then optional)...");
@@ -39,32 +40,32 @@ async function loadScript(src) {
 window.baseModulesReady = (async () => {
   // 1) Load core modules in deterministic order
   const coreModules = [
-    "utils.js",
-    "module.js",
-    "legend.js",
-    "layout.js",
-    "configLoader.js",
-    "core.js",
+    `${modelPath}/utils.js`,
+    `${viewPath}/module.js`,
+    `${viewPath}/legend.js`,
+    `${viewPath}/layout.js`,
+    `${controllerPath}/configLoader.js`,
+    `${controllerPath}/core.js`,
   ];
   console.log("📥 Loading core modules ...");
   for (const moduleName of coreModules) {
-    await loadScript(`${corePath}/${moduleName}`);
+    await loadScript(moduleName);
   }
   console.log("✅ Core modules loaded successfully");
 
   // 2) NOW load optional modules (after core is complete)
   const optionalModules = [
-    "tooltip.js",
-    "kp-counter.js",
-    "color-manager.js",
-    "major-minor-selector.js",
-    "template-manager.js",
-    "wahlmodule.js",
+    `${viewPath}/tooltip.js`,
+    `${controllerPath}/kp-counter.js`,
+    `${controllerPath}/color-manager.js`,
+    `${controllerPath}/major-minor-selector.js`,
+    `${controllerPath}/template-manager.js`,
+    `${controllerPath}/wahlmodule.js`,
   ];
 
   console.log("📥 Loading optional modules ...");
   const settled = await Promise.allSettled(
-    optionalModules.map((m) => loadScript(`${optionalPath}/${m}`)),
+    optionalModules.map((modulePath) => loadScript(modulePath)),
   );
   const failed = settled.filter((r) => r.status === "rejected").length;
   if (failed > 0) {

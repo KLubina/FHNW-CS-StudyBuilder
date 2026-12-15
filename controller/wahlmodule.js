@@ -1038,7 +1038,7 @@ window.StudienplanWahlmodule = {
     }
 
     // Konstruiere vollständigen Pfad
-    const basePath = `../program-specific/data/`;
+    const basePath = `model/data/`;
     const fullPath = basePath + source.replace("./", "");
 
     // Lade Datei dynamisch

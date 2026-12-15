@@ -7,15 +7,15 @@ window.StudienplanConfigLoader = {
   async loadStudiengangConfig() {
     try {
       const studiengang = window.APP_STUDIENGANG || "fhnw-cs-assessment";
-      const baseProgramPath = "../program-specific";
+      const baseProgramPath = "model";
 
       // Bestimme das Modell (JETZT NUR NOCH MONO FÜR ALLE)
       // Lade General-Konfiguration
-      const generalConfigPath = `${baseProgramPath}/standard-config/general-config.js`;
+      const generalConfigPath = `${baseProgramPath}/config/general-config.js`;
       await this.loadScript(generalConfigPath);
 
       // Lade Kategorien-Konfiguration
-      const categoriesConfigPath = `${baseProgramPath}/standard-config/standardcategories-config.js`;
+      const categoriesConfigPath = `${baseProgramPath}/config/standardcategories-config.js`;
       await this.loadScript(categoriesConfigPath);
 
       // Single-program setup: keine zusätzlichen Color-Config-Dateien mehr

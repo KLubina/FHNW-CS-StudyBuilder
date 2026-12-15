@@ -8,60 +8,36 @@
     <link rel="icon" type="image/svg+xml" href="https://www.svgrepo.com/show/400288/graduationcap.svg">
     <link rel="icon" type="image/png" sizes="256x256" href="https://images.emojiterra.com/mozilla/512px/1f393.png">
 
-    <!-- Keep existing relative paths from the old template working in root index.html -->
-    <base href="study-visualization/standard/">
+    <!-- ==== VIEW STYLES ==== -->
+    <link rel="stylesheet" href="view/css/core/variables.css">
+    <link rel="stylesheet" href="view/css/core/layout.css">
+    <link rel="stylesheet" href="view/css/core/typography.css">
 
-    <!-- ==== CORE CSS ==== -->
-    <link rel="stylesheet" href="css/core/variables.css">
-    <link rel="stylesheet" href="css/core/layout.css">
-    <link rel="stylesheet" href="css/core/typography.css">
+    <!-- ==== COMPONENT STYLES ==== -->
+    <link rel="stylesheet" href="view/css/core/hub-button.css">
+    <link rel="stylesheet" href="view/css/components/hub-back-button.css">
+    <link rel="stylesheet" href="view/css/core/module.css?v=20261109-1718">
+    <link rel="stylesheet" href="view/css/core/legend.css">
 
-    <!-- ==== CORE COMPONENTS CSS ==== -->
-    <link rel="stylesheet" href="css/core/hub-button.css">
-    <link rel="stylesheet" href="css/core/module.css?v=20261109-1718">
-    <link rel="stylesheet" href="css/core/legend.css">
-
-    <!-- ==== OPTIONAL FEATURES CSS ==== -->
-    <link rel="stylesheet" href="css/optional/study-links.css">
-    <link rel="stylesheet" href="css/optional/tooltip.css">
-    <link rel="stylesheet" href="css/optional/kp-counter.css">
-    <link rel="stylesheet" href="css/optional/module-lists.css">
-    <link rel="stylesheet" href="css/optional/indicators.css">
-    <link rel="stylesheet" href="css/optional/major-minor-selector.css">
-    <link rel="stylesheet" href="css/optional/template-manager.css">
-    <link rel="stylesheet" href="css/optional/color-manager.css">
-    <link rel="stylesheet" href="css/optional/wahlmodule.css?v=20261109-1718">
+    <!-- ==== OPTIONAL COMPONENT STYLES ==== -->
+    <link rel="stylesheet" href="view/css/optional/study-links.css">
+    <link rel="stylesheet" href="view/css/optional/tooltip.css">
+    <link rel="stylesheet" href="view/css/optional/kp-counter.css">
+    <link rel="stylesheet" href="view/css/optional/module-lists.css">
+    <link rel="stylesheet" href="view/css/optional/indicators.css">
+    <link rel="stylesheet" href="view/css/optional/major-minor-selector.css">
+    <link rel="stylesheet" href="view/css/optional/template-manager.css">
+    <link rel="stylesheet" href="view/css/optional/color-manager.css">
+    <link rel="stylesheet" href="view/css/optional/wahlmodule.css?v=20261109-1718">
 
     <!-- ==== SHARED CSS ==== -->
     <link rel="stylesheet" id="uzh-common-css" href="">
 
-    <!-- ==== PROGRAM-SPECIFIC CSS (loaded dynamically) ==== -->
+    <!-- ==== STUDY PROGRAM THEME ==== -->
     <link rel="stylesheet" id="program-colors-css" href="">
     <link rel="stylesheet" id="program-classes-css" href="">
     <link rel="stylesheet" id="program-layout-css" href="">
 
-    <style>
-        .hub-back-btn {
-            position: fixed;
-            top: 14px;
-            left: 14px;
-            z-index: 10;
-            background: #0f4c81;
-            color: #ffffff;
-            text-decoration: none;
-            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-            font-size: 0.9rem;
-            font-weight: 600;
-            padding: 9px 14px;
-            border-radius: 999px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
-            transition: background-color 0.2s ease;
-        }
-
-        .hub-back-btn:hover {
-            background: #0b3b64;
-        }
-    </style>
 </head>
 
 <body data-studiengang="fhnw-cs-assessment">
@@ -85,33 +61,7 @@
 
     <div id="tooltip" class="tooltip-container" style="display: none;"></div>
 
-    <script src="js/studienplan-base-loader.js"></script>
-
-    <script>
-        const studiengang = 'fhnw-cs-assessment';
-        window.APP_STUDIENGANG = studiengang;
-
-        const programColorsCSS = document.getElementById('program-colors-css');
-        const programClassesCSS = document.getElementById('program-classes-css');
-        const programLayoutCSS = document.getElementById('program-layout-css');
-
-        programColorsCSS.href = `../program-specific/standard-config/colors/colors.css`;
-        programClassesCSS.href = `../program-specific/standard-config/colors/classes.css`;
-        programLayoutCSS.href = '';
-
-        programColorsCSS.onerror = () => {
-            console.log(`No colors.css found for ${studiengang}`);
-        };
-        programClassesCSS.onerror = () => {
-            console.log(`No classes.css found for ${studiengang}`);
-        };
-        programLayoutCSS.onerror = null;
-
-        document.addEventListener('DOMContentLoaded', async function () {
-            await window.baseModulesReady;
-            window.loadStudiengangConfig();
-        });
-    </script>
+    <script src="controller/studienplan-base-loader.js"></script>
+    <script src="controller/app.js"></script>
 </body>
-
 </html>
