@@ -1,0 +1,162 @@
+{
+  "name": "5th-6th-7th-Sem",
+  "semesters": [
+    {
+      "semester": 5,
+      "projects": [
+        {
+          "name": "Projekt 2"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Technical Englisch 1",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Enterprise Applikationsframeworks",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            },
+            {
+              "name": "Application Performance Management",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "Web Engineering"
+            },
+            {
+              "name": "Web Frameworks",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "Web Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Diskrete Stochastik",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 6,
+      "projects": [
+        {
+          "name": "Projekt 3"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Technical Englisch 2",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "GSW",
+          "modules": [
+            {
+              "name": "Informatikgeschichte",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Kultur, Geschichte"
+            },
+            {
+              "name": "Informatik und Recht",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Gesellschaft, Recht"
+            },
+            {
+              "name": "Informatik und Gesellschaft",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Ethik, Ökologie, Nachhaltigkeit"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Applikationssicherheit",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            },
+            {
+              "name": "Developer Operations",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 7,
+      "projects": [
+        {
+          "name": "Projekt 4"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Electives 1",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            },
+            {
+              "name": "Electives 2",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Public Cloud Services",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

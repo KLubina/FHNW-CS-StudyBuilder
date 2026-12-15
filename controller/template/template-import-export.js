@@ -1,32 +1,40 @@
 window.StudienplanTemplateImportExport = {
-  exportTemplates() {
+  exportSelectedTemplate() {
     const manager = window.StudienplanTemplateManager;
-    const templates = manager.getTemplates();
-    if (templates.length === 0) {
-      window.alert("Es gibt keine Templates zum Exportieren.");
+    const template = manager.getSelectedTemplate();
+    if (!template) {
+      window.alert("Bitte zuerst ein gespeichertes Template auswählen.");
       return;
     }
 
-    const studiengang = manager.getCurrentStudiengang();
-    const exportData = {
-      version: "1.0",
-      exportedAt: new Date().toISOString(),
-      studiengang,
-      templates,
-    };
+    let jsonString;
+    try {
+      const exportData =
+        window.StudienplanTemplateFormat.toPortableTemplate(template);
+      jsonString = JSON.stringify(exportData, null, 2);
+    } catch (error) {
+      console.error("Export Fehler:", error);
+      window.alert(`Fehler beim Exportieren: ${error.message || error}`);
+      return;
+    }
 
-    const jsonString = JSON.stringify(exportData, null, 2);
     const blob = new Blob([jsonString], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `templates-${studiengang}-${new Date().toISOString().split("T")[0]}.json`;
+    const safeName = template.name
+      .trim()
+      .replace(/[<>:"/\\|?*\x00-\x1F]/g, "-")
+      .replace(/\s+/g, "-")
+      .replace(/-+/g, "-")
+      .replace(/^[.-]+|[.-]+$/g, "");
+    link.download = `template-${safeName || "export"}-${new Date().toISOString().split("T")[0]}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    window.alert("Templates wurden exportiert.");
+    window.alert(`Template "${template.name}" wurde exportiert.`);
   },
 
   importTemplates() {
@@ -60,26 +68,29 @@ window.StudienplanTemplateImportExport = {
         }
 
         const importData = JSON.parse(content);
-        if (!importData.templates || !Array.isArray(importData.templates)) {
-          throw new Error("Ungültiges Format: Templates Array nicht gefunden.");
+        if (
+          !importData ||
+          typeof importData !== "object" ||
+          Array.isArray(importData)
+        ) {
+          throw new Error("Die JSON-Datei muss genau ein Template-Objekt enthalten.");
         }
 
         const currentTemplates = manager.getTemplates();
-        const importedTemplates = importData.templates
-          .map((entry) => manager.normalizeTemplate(entry))
-          .filter(Boolean);
-
-        if (importedTemplates.length === 0) {
-          window.alert("Keine gültigen Templates in der Datei gefunden.");
-          return;
+        const importedTemplate = this.normalizeImportedTemplate(
+          importData,
+          manager,
+        );
+        if (!importedTemplate) {
+          throw new Error("Die JSON-Datei enthält kein gültiges Template.");
         }
 
         const mergedTemplates = [
-          ...importedTemplates.map((template) => ({
-            ...template,
+          {
+            ...importedTemplate,
             id: manager.createTemplateId(),
             updatedAt: new Date().toISOString(),
-          })),
+          },
           ...currentTemplates,
         ];
 
@@ -87,9 +98,7 @@ window.StudienplanTemplateImportExport = {
         manager.renderTemplateManager();
         manager.setSelectedTemplateId(mergedTemplates[0]?.id || "");
 
-        window.alert(
-          `${importedTemplates.length} Template(s) wurden erfolgreich importiert.`,
-        );
+        window.alert(`Template "${importedTemplate.name}" wurde importiert.`);
       } catch (error) {
         console.error("Import Fehler:", error);
         window.alert(`Fehler beim Importieren: ${error.message || error}`);
@@ -98,5 +107,15 @@ window.StudienplanTemplateImportExport = {
 
     reader.readAsText(file);
     event.target.value = "";
+  },
+
+  normalizeImportedTemplate(entry, manager) {
+    if (!entry || typeof entry !== "object" || Array.isArray(entry)) return null;
+    if (!Array.isArray(entry.semesters)) return null;
+
+    return manager.normalizeTemplate({
+      name: entry.name,
+      snapshot: window.StudienplanTemplateFormat.toSnapshot(entry.semesters),
+    });
   },
 };

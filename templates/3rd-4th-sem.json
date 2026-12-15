@@ -1,0 +1,143 @@
+{
+  "name": "3rd-4th-Sem",
+  "semesters": [
+    {
+      "semester": 3,
+      "assessments": [
+        {
+          "name": "Individuelles Softwareprojekte"
+        },
+        {
+          "name": "Data & AI Fundation"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Web Engineering",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Functional Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Datennetze",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Einführung in die Analysis",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 4,
+      "projects": [
+        {
+          "name": "Projekt 1"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Web Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Design Patterns",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            },
+            {
+              "name": "Verteilte Systeme",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Cloud Computing",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Einführung in die Theoretische Informatik",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            },
+            {
+              "name": "Algorithmen und Datenstrukturen",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 5,
+      "wahlmodule": [
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Diskrete Stochastik",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

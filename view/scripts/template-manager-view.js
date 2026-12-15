@@ -52,7 +52,7 @@ window.StudienplanTemplateManagerView = {
           <button type="button" class="template-manager__button template-manager__button--primary" data-action="template-save">Speichern</button>
           <button type="button" class="template-manager__button" data-action="template-load" ${templates.length === 0 ? "disabled" : ""}>Laden</button>
           <button type="button" class="template-manager__button" data-action="template-rename" ${templates.length === 0 ? "disabled" : ""}>Umbenennen</button>
-          <button type="button" class="template-manager__button" data-action="template-export" ${templates.length === 0 ? "disabled" : ""}>Exportieren</button>
+          <button type="button" class="template-manager__button" data-action="template-export" ${templates.length === 0 ? "disabled" : ""}>Ausgewähltes Template exportieren</button>
           <button type="button" class="template-manager__button" data-action="template-import">Importieren</button>
           <button type="button" class="template-manager__button template-manager__button--danger" data-action="template-delete" ${templates.length === 0 ? "disabled" : ""}>Löschen</button>
           <button type="button" class="template-manager__button template-manager__button--danger" data-action="template-delete-all" ${templates.length === 0 ? "disabled" : ""}>Alle löschen</button>

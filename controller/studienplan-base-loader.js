@@ -1,7 +1,7 @@
 const modelPath = "model";
 const viewPath = "view/scripts";
 const controllerPath = "controller";
-const assetVersion = "20261215-2316";
+const assetVersion = "20261215-2346";
 
 // Small helper to load a single script and return a promise
 async function loadScript(src) {
@@ -97,6 +97,7 @@ window.baseModulesReady = (async () => {
 
   const templateManagerModules = [
     `${controllerPath}/template/template-storage.js`,
+    `${controllerPath}/template/template-format.js`,
     `${controllerPath}/template/template-import-export.js`,
     `${viewPath}/template-manager-view.js`,
     `${controllerPath}/template/template-manager.js`,

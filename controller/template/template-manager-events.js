@@ -17,7 +17,7 @@ Object.assign(window.StudienplanTemplateManager, {
         "template-rename": () => this.renameSelectedTemplate(),
         "template-delete": () => this.deleteSelectedTemplate(),
         "template-delete-all": () => this.deleteAllTemplates(),
-        "template-export": () => this.exportTemplates(),
+        "template-export": () => this.exportSelectedTemplate(),
         "template-import": () => this.importTemplates(),
       };
       if (!Object.prototype.hasOwnProperty.call(actions, action)) return;

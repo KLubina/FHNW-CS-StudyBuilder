@@ -1,0 +1,423 @@
+{
+  "name": "1st-2nd-3rd-4th-5th-6th-7th-Sem",
+  "semesters": [
+    {
+      "semester": 1,
+      "assessments": [
+        {
+          "name": "Software Engineering Fundamentals"
+        },
+        {
+          "name": "User Centered Design and Requirements Engineering"
+        },
+        {
+          "name": "Informationssysteme"
+        },
+        {
+          "name": "Mathematische Grundlagen der Informatik"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Einführung in die Informatik",
+              "ects": 6,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 2,
+      "assessments": [
+        {
+          "name": "Programmieren 1"
+        },
+        {
+          "name": "Data & AI Fundation"
+        },
+        {
+          "name": "System Engineering"
+        },
+        {
+          "name": "Lineare Algebra"
+        }
+      ]
+    },
+    {
+      "semester": 3,
+      "assessments": [
+        {
+          "name": "Individuelles Softwareprojekte"
+        },
+        {
+          "name": "Programmieren 2"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Functional Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Design Patterns",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Datennetze",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Mathematik für die Datenkommunikation",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            },
+            {
+              "name": "Algorithmen und Datenstrukturen",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 4,
+      "projects": [
+        {
+          "name": "Projekt 1"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Entwicklung mobiler Applikationen",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            },
+            {
+              "name": "Web Engineering",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Web Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Verteilte Systeme",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Systemprogrammierung",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Kryptologie",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            },
+            {
+              "name": "Einführung in die Theoretische Informatik",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 5,
+      "projects": [
+        {
+          "name": "Projekt 2"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Developing Englisch 1",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "GSW",
+          "modules": [
+            {
+              "name": "Patentrecht",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Gesellschaft, Recht"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "Kommunikation",
+          "modules": [
+            {
+              "name": "Auftreten und Argumentieren",
+              "ects": 2,
+              "standardcategory": "Kommunikation"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Social Network Analysis",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Enterprise Applikationsframeworks",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            },
+            {
+              "name": "Application Performance Management",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "Web Engineering"
+            },
+            {
+              "name": "Web Frameworks",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "Web Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Software Architektur",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 6,
+      "projects": [
+        {
+          "name": "Projekt 3"
+        },
+        {
+          "name": "Projekt 4"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Technical Englisch 1",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "GSW",
+          "modules": [
+            {
+              "name": "Informatikgeschichte",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Kultur, Geschichte"
+            },
+            {
+              "name": "Informatik und Gesellschaft",
+              "ects": 2,
+              "standardcategory": "GSW",
+              "subcategory": "Ethik, Ökologie, Nachhaltigkeit"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "Kommunikation",
+          "modules": [
+            {
+              "name": "Wissenschaftliches Schreiben",
+              "ects": 2,
+              "standardcategory": "Kommunikation"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Einführung C# und das .NET-Framework",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Applikationssicherheit",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            },
+            {
+              "name": "Developer Operations",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 7,
+      "projects": [
+        {
+          "name": "Projekt 5"
+        },
+        {
+          "name": "Bachelor-Thesis"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "context-modules-data.js",
+          "category": "BWL",
+          "modules": [
+            {
+              "name": "Business Planning",
+              "ects": 2,
+              "standardcategory": "BWL"
+            },
+            {
+              "name": "Lean Startup",
+              "ects": 2,
+              "standardcategory": "BWL"
+            }
+          ]
+        },
+        {
+          "source": "context-modules-data.js",
+          "category": "Englisch",
+          "modules": [
+            {
+              "name": "Developing Englisch 2",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            },
+            {
+              "name": "Technical Englisch 2",
+              "ects": 2,
+              "standardcategory": "Englisch"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Vertiefungen",
+          "modules": [
+            {
+              "name": "Public Cloud Services",
+              "ects": 3,
+              "standardcategory": "Vertiefungen",
+              "subcategory": "DevOps"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

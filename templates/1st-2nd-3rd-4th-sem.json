@@ -1,0 +1,192 @@
+{
+  "name": "1st-2nd-3rd-4th-Sem",
+  "semesters": [
+    {
+      "semester": 1,
+      "assessments": [
+        {
+          "name": "Software Engineering Fundamentals"
+        },
+        {
+          "name": "User Centered Design and Requirements Engineering"
+        },
+        {
+          "name": "Informationssysteme"
+        },
+        {
+          "name": "Mathematische Grundlagen der Informatik"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Einführung in die Informatik",
+              "ects": 6,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 2,
+      "assessments": [
+        {
+          "name": "Programmieren 1"
+        },
+        {
+          "name": "Data & AI Fundation"
+        },
+        {
+          "name": "System Engineering"
+        },
+        {
+          "name": "Lineare Algebra"
+        }
+      ]
+    },
+    {
+      "semester": 3,
+      "assessments": [
+        {
+          "name": "Individuelles Softwareprojekte"
+        },
+        {
+          "name": "Programmieren 2"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Functional Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Design Patterns",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Datennetze",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Mathematik für die Datenkommunikation",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            },
+            {
+              "name": "Algorithmen und Datenstrukturen",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 4,
+      "projects": [
+        {
+          "name": "Projekt 1"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Entwicklung mobiler Applikationen",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            },
+            {
+              "name": "Web Engineering",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Programmierung",
+          "modules": [
+            {
+              "name": "Web Programming",
+              "ects": 3,
+              "standardcategory": "Programmierung"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Software Engineering",
+          "modules": [
+            {
+              "name": "Verteilte Systeme",
+              "ects": 3,
+              "standardcategory": "Software Engineering"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Systeme",
+          "modules": [
+            {
+              "name": "Systemprogrammierung",
+              "ects": 3,
+              "standardcategory": "Systeme"
+            }
+          ]
+        },
+        {
+          "source": "wahlmodule-data.js",
+          "category": "Theoretische Grundlagen und Mathematik",
+          "modules": [
+            {
+              "name": "Kryptologie",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            },
+            {
+              "name": "Einführung in die Theoretische Informatik",
+              "ects": 3,
+              "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

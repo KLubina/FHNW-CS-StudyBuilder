@@ -140,8 +140,8 @@ Object.assign(window.StudienplanTemplateManager, {
     this.setSelectedTemplateId("");
   },
 
-  exportTemplates() {
-    window.StudienplanTemplateImportExport.exportTemplates();
+  exportSelectedTemplate() {
+    window.StudienplanTemplateImportExport.exportSelectedTemplate();
   },
 
   importTemplates() {
