@@ -58,7 +58,6 @@ window.baseModulesReady = (async () => {
     `${viewPath}/tooltip.js`,
     `${controllerPath}/kp-counter.js`,
     `${controllerPath}/color-manager.js`,
-    `${controllerPath}/major-minor-selector.js`,
     `${controllerPath}/template-manager.js`,
     `${controllerPath}/wahlmodule.js`,
   ];
