@@ -65,7 +65,6 @@ window.StudienplanConfigLoader = {
           /PflichtmoduleData$/.test(k),
         );
         if (anyKey) {
-          console.log(`Using legacy data variable: ${anyKey}`);
           window.StudiengangModules = window[anyKey];
         }
       }
@@ -189,7 +188,6 @@ window.StudienplanConfigLoader = {
       console.warn("Fehler beim Initialisieren optionaler Module:", e);
     }
 
-    console.log("Studienplan gerendert für:", studiengang);
   },
 
   // Mappe standardcategory zu CSS-Klasse

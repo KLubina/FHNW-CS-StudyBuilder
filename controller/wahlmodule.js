@@ -981,15 +981,6 @@ window.StudienplanWahlmodule = {
       }
     });
 
-    // Check ob Platzhalter vorhanden sind
-    setTimeout(() => {
-      const platzhalter = document.querySelectorAll(
-        ".modul[data-wahlmodul-source]",
-      );
-      console.log("Platzhalter gefunden:", platzhalter.length);
-    }, 1000);
-
-    console.log("Wahlmodule initialisiert");
   },
 
   // Öffnet Dialog zur Modulauswahl
@@ -1355,10 +1346,6 @@ window.StudienplanWahlmodule = {
       );
     }
 
-    console.log(
-      "Module hinzugefügt:",
-      selectedModules.map((m) => m.name).join(", "),
-    );
   },
 };
 

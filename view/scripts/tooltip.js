@@ -48,7 +48,6 @@ window.StudienplanTooltip = {
     // Warte bis Details geladen sind, dann füge Indikatoren hinzu
     this.waitForDetailsAndAddIndicators();
 
-    console.log("✅ Tooltip-System initialisiert (Click-basiert)");
   },
 
   waitForDetailsAndAddIndicators() {

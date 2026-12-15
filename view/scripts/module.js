@@ -105,9 +105,6 @@ window.StudienplanModule = {
     if (navigator.clipboard && window.isSecureContext) {
       navigator.clipboard
         .writeText(text)
-        .then(() => {
-          console.info("Pfad in Zwischenablage kopiert:", text);
-        })
         .catch(() => {
           window.prompt("Pfad kopieren:", text);
         });
