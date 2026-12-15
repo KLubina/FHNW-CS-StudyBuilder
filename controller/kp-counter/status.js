@@ -67,10 +67,6 @@ Object.assign(window.StudienplanKPCounter, {
       button.classList.toggle("active", selected);
     });
 
-    const secondAttempt = module.querySelector('[data-attempt-row="2"]');
-    if (secondAttempt) {
-      secondAttempt.hidden = normalized.attempt1 === "passed";
-    }
   },
 
   applyStoredStatuses() {

@@ -29,7 +29,9 @@ window.StudienplanKPCounter = {
     let total = 0;
     let passed = 0;
     let failed = 0;
+    let passedAssessmentEcts = 0;
     const countedModules = new Set();
+    const countedAssessments = new Set();
 
     modules.forEach((module) => {
       const ects = parseInt(module.dataset.ects, 10) || 0;
@@ -37,10 +39,21 @@ window.StudienplanKPCounter = {
       const moduleName = module
         .querySelector(".modul-titel")
         ?.textContent.trim();
-      if (!moduleName || countedModules.has(moduleName)) return;
-      countedModules.add(moduleName);
+      if (!moduleName) return;
 
       const statuses = this.getEffectiveModuleStatuses(module);
+      if (
+        module.classList.contains("assessment-assigned-module") &&
+        !countedAssessments.has(moduleName)
+      ) {
+        countedAssessments.add(moduleName);
+        if (statuses.attempt1 === "passed" || statuses.attempt2 === "passed") {
+          passedAssessmentEcts += ects;
+        }
+      }
+
+      if (countedModules.has(moduleName)) return;
+      countedModules.add(moduleName);
       if (statuses.attempt1 === "passed" || statuses.attempt2 === "passed") {
         passed += ects;
       }
@@ -61,6 +74,9 @@ window.StudienplanKPCounter = {
           <div class="kp-status-counter kp-failed-counter">
             Nicht bestanden: <strong>${failed} KP</strong>
           </div>
+        </div>
+        <div class="kp-status-counter kp-assessment-counter">
+          Assessment: <strong>${passedAssessmentEcts}/24</strong>
         </div>
       `;
     }

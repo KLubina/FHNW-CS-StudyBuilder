@@ -1,0 +1,78 @@
+{
+  "name": "assessment-1stes-jahr-realistisch",
+  "semesters": [
+    {
+      "semester": 1,
+      "projects": [
+        {
+          "name": "Projekt 1",
+          "attempt1": "passed"
+        }
+      ],
+      "assessments": [
+        {
+          "name": "Informationssysteme",
+          "semester2": 3,
+          "attempt1": "failed"
+        },
+        {
+          "name": "Mathematische Grundlagen der Informatik",
+          "attempt1": "passed"
+        },
+        {
+          "name": "Individuelles Softwareprojekte",
+          "attempt1": "passed"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Einstieg in die Informatik",
+              "ects": 6,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen",
+              "attempt1": "passed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "semester": 2,
+      "projects": [
+        {
+          "name": "Projekt 2",
+          "attempt1": "passed"
+        }
+      ],
+      "assessments": [
+        {
+          "name": "User Centered Design and Requirements Engineering",
+          "attempt1": "passed"
+        },
+        {
+          "name": "Programmieren 1",
+          "attempt1": "passed"
+        },
+        {
+          "name": "Lineare Algebra",
+          "attempt1": "passed"
+        }
+      ]
+    },
+    {
+      "semester": 3,
+      "assessments": [
+        {
+          "name": "Software Engineering Fundamentals"
+        },
+        {
+          "name": "Programmieren 2"
+        }
+      ]
+    }
+  ]
+}
