@@ -50,13 +50,24 @@
       "semester": 3,
       "assessments": [
         {
-          "name": "Individuelles Softwareprojekte"
-        },
-        {
           "name": "Data & AI Fundation"
         },
         {
           "name": "Programmieren 2"
+        }
+      ],
+      "wahlmodule": [
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Individuelles Softwareprojekt",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
+            }
+          ]
         }
       ]
     }

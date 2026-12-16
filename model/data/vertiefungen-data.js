@@ -420,7 +420,7 @@ window.FHNWCSAssessmentVertiefungenData = [
   },
   {
     name: "Individuelles Softwareprojekt",
-    ects: 6,
+    ects: 3,
     standardcategory: "Fachergänzungen",
     subcategory: "Fachergänzungen",
   },

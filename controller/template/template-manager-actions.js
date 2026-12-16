@@ -55,6 +55,16 @@ Object.assign(window.StudienplanTemplateManager, {
     window.location.reload();
   },
 
+  resetCurrentState() {
+    const confirmReset = window.confirm(
+      "Alle ausgewählten Module, Semesterzuweisungen und Pass/Fail-Status im aktuellen Studienplan zurücksetzen? Gespeicherte Templates bleiben erhalten.",
+    );
+    if (!confirmReset) return;
+
+    window.StudienplanTemplateStorage.clearStateSnapshot();
+    window.location.reload();
+  },
+
   renameSelectedTemplate() {
     const template = this.getSelectedTemplate();
     if (!template) {

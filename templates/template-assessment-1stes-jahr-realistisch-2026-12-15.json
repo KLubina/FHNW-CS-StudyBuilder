@@ -18,10 +18,6 @@
         {
           "name": "Mathematische Grundlagen der Informatik",
           "attempt1": "passed"
-        },
-        {
-          "name": "Individuelles Softwareprojekte",
-          "attempt1": "passed"
         }
       ],
       "wahlmodule": [
@@ -32,6 +28,13 @@
             {
               "name": "Einstieg in die Informatik",
               "ects": 6,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen",
+              "attempt1": "passed"
+            },
+            {
+              "name": "Individuelles Softwareprojekt",
+              "ects": 3,
               "standardcategory": "Fachergänzungen",
               "subcategory": "Fachergänzungen",
               "attempt1": "passed"

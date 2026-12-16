@@ -50,15 +50,6 @@ window.StudiengangModules = [
 
   // 2. Semester
   {
-    name: "Individuelles Softwareprojekte",
-    ects: 3,
-    standardcategory: "Fachergänzungen",
-    orientationRank: 1,
-    year: 1,
-    semester: 2,
-    isAssessment: true,
-  },
-  {
     name: "Data & AI Fundation",
     ects: 6,
     standardcategory: "Fachergänzungen",

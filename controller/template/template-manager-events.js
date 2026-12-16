@@ -14,6 +14,7 @@ Object.assign(window.StudienplanTemplateManager, {
       const actions = {
         "template-save": () => this.saveCurrentTemplate(),
         "template-load": () => this.loadSelectedTemplate(),
+        "template-reset-state": () => this.resetCurrentState(),
         "template-rename": () => this.renameSelectedTemplate(),
         "template-delete": () => this.deleteSelectedTemplate(),
         "template-delete-all": () => this.deleteAllTemplates(),

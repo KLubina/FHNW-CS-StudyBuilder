@@ -28,7 +28,7 @@ window.StudienplanTemplateImportExport = {
       .replace(/\s+/g, "-")
       .replace(/-+/g, "-")
       .replace(/^[.-]+|[.-]+$/g, "");
-    link.download = `template-${safeName || "export"}-${new Date().toISOString().split("T")[0]}.json`;
+    link.download = `${safeName || "export"}.json`;
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

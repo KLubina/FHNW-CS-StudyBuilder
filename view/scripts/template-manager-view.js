@@ -51,6 +51,7 @@ window.StudienplanTemplateManagerView = {
         <div class="template-manager__actions">
           <button type="button" class="template-manager__button template-manager__button--primary" data-action="template-save">Speichern</button>
           <button type="button" class="template-manager__button" data-action="template-load" ${templates.length === 0 ? "disabled" : ""}>Laden</button>
+          <button type="button" class="template-manager__button template-manager__button--danger" data-action="template-reset-state">Aktuellen Zustand zurücksetzen</button>
           <button type="button" class="template-manager__button" data-action="template-rename" ${templates.length === 0 ? "disabled" : ""}>Umbenennen</button>
           <button type="button" class="template-manager__button" data-action="template-export" ${templates.length === 0 ? "disabled" : ""}>Ausgewähltes Template exportieren</button>
           <button type="button" class="template-manager__button" data-action="template-import">Importieren</button>
@@ -91,7 +92,11 @@ window.StudienplanTemplateManagerView = {
     select.disabled = templates.length === 0;
     actions.forEach((button) => {
       const action = button.getAttribute("data-action");
-      if (action === "template-save" || action === "template-import") {
+      if (
+        action === "template-save" ||
+        action === "template-import" ||
+        action === "template-reset-state"
+      ) {
         button.disabled = false;
         return;
       }

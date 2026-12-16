@@ -53,9 +53,6 @@
       "semester": 3,
       "assessments": [
         {
-          "name": "Individuelles Softwareprojekte"
-        },
-        {
           "name": "Programmieren 2"
         }
       ],
@@ -106,6 +103,18 @@
               "name": "Algorithmen und Datenstrukturen",
               "ects": 3,
               "standardcategory": "Theoretische Grundlagen und Mathematik"
+            }
+          ]
+        },
+        {
+          "source": "vertiefungen-data.js",
+          "category": "Fachergänzungen",
+          "modules": [
+            {
+              "name": "Individuelles Softwareprojekt",
+              "ects": 3,
+              "standardcategory": "Fachergänzungen",
+              "subcategory": "Fachergänzungen"
             }
           ]
         }
