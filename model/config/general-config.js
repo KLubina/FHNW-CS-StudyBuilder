@@ -3,7 +3,7 @@
 
 window.StudiengangGeneralConfig = {
   // Program identification
-  title: "BSc Informatik - Nur Assessment",
+  title: "BSc Informatik",
 
   // Optional HTML subtitle (renders clickable links when provided)
   subtitleHtml: `
