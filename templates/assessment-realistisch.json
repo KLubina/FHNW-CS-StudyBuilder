@@ -1,5 +1,5 @@
 {
-  "name": "assessment-1stes-jahr-realistisch",
+  "name": "assessment-realistisch",
   "semesters": [
     {
       "semester": 1,
@@ -13,7 +13,8 @@
         {
           "name": "Informationssysteme",
           "semester2": 3,
-          "attempt1": "failed"
+          "attempt1": "failed",
+          "attempt2": "passed"
         },
         {
           "name": "Mathematische Grundlagen der Informatik",
@@ -57,11 +58,11 @@
           "attempt1": "passed"
         },
         {
-          "name": "Programmieren 1",
+          "name": "Lineare Algebra",
           "attempt1": "passed"
         },
         {
-          "name": "Lineare Algebra",
+          "name": "Software Engineering Fundamentals",
           "attempt1": "passed"
         }
       ]
@@ -70,10 +71,8 @@
       "semester": 3,
       "assessments": [
         {
-          "name": "Software Engineering Fundamentals"
-        },
-        {
-          "name": "Programmieren 2"
+          "name": "Programmieren 1",
+          "attempt1": "passed"
         }
       ]
     }
